@@ -1,5 +1,6 @@
 - hosts: all
   gather_facts: false
   tasks:
-    - name: Ping test
-      ansible.builtin.ping:
+    - name: Test connectivity
+      command: echo "AWX can reach this machine"
+
