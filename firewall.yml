@@ -1,0 +1,4 @@
+- hosts: all
+  tasks:
+    - name: Show UFW status
+      command: ufw status
