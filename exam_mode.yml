@@ -1,0 +1,39 @@
+---
+- name: Exam mode setup
+  hosts: all
+  gather_facts: no
+  vars:
+    moodle_host: 134.157.14.31
+    moodle_ports:
+      - 80
+      - 443
+
+  tasks:
+
+    - name: Test SSH connectivity
+      ansible.builtin.ping:
+
+    - name: Block all outgoing traffic (UFW)
+      ansible.posix.ufw:
+        state: reset
+
+    - name: Default deny outgoing
+      ansible.posix.ufw:
+        default: deny
+        direction: outgoing
+
+    - name: Allow DNS
+      ansible.posix.ufw:
+        rule: allow
+        direction: out
+        port: 53
+        proto: udp
+
+    - name: Allow Moodle access
+      ansible.posix.ufw:
+        rule: allow
+        direction: out
+        to_ip: "{{ moodle_host }}"
+        port: "{{ item }}"
+        proto: tcp
+      loop: "{{ moodle_ports }}"
